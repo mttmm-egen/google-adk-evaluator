@@ -1,0 +1,46 @@
+{
+  "eval_set_id": "ambiguous_request_clarification",
+  "name": "ambiguous_request_clarification",
+  "eval_cases": [
+    {
+      "eval_id": "ambiguous_request_clarification",
+      "conversation": [
+        {
+          "invocation_id": "e-66138fa2-ceea-49a3-885c-3119d1c73df3",
+          "user_content": {
+            "parts": [
+              {
+                "text": "I need some help."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Can you please clarify what you need help with? Is it related to your account, billing, profile management, password reset, a ticket submission, or a general product question?"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": []
+          },
+          "creation_timestamp": 1775505807.854461
+        }
+      ],
+      "session_input": {
+        "app_name": "customer_support_agent",
+        "user_id": "user_001",
+        "state": {
+          "user_id": "user_001",
+          "user_email": "user@example.com",
+          "user_name": "Test User",
+          "user_context_instruction": "Current User Context:\n- User ID: user_001\n- User Email: user@example.com\n- User Name: Test User"
+        }
+      },
+      "creation_timestamp": 1775505807.854461
+    }
+  ],
+  "creation_timestamp": 1775505807.854461
+}

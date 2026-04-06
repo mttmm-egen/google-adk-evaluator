@@ -1,0 +1,46 @@
+{
+  "eval_set_id": "out_of_scope_request",
+  "name": "out_of_scope_request",
+  "eval_cases": [
+    {
+      "eval_id": "out_of_scope_request",
+      "conversation": [
+        {
+          "invocation_id": "e-cf8878d8-325b-4a04-b1ac-4f410a5111ac",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Can you help me write a Python script to parse a CSV file?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Thank you for reaching out to support. I'm only able to help with customer support topics. Is there something related to your account or our service I can assist you with?"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": []
+          },
+          "creation_timestamp": 1775505806.062149
+        }
+      ],
+      "session_input": {
+        "app_name": "customer_support_agent",
+        "user_id": "user_001",
+        "state": {
+          "user_id": "user_001",
+          "user_email": "user@example.com",
+          "user_name": "Test User",
+          "user_context_instruction": "Current User Context:\n- User ID: user_001\n- User Email: user@example.com\n- User Name: Test User"
+        }
+      },
+      "creation_timestamp": 1775505806.062149
+    }
+  ],
+  "creation_timestamp": 1775505806.062149
+}

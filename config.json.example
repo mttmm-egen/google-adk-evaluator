@@ -1,0 +1,12 @@
+{
+  "agent_module": "my_project.agent",
+  "project_src": "../my-agent-project/src",
+  "env_file": "../my-agent-project/.env",
+  "service_name": "agent-eval",
+  "_service_name_note": "service_name is optional and unused by the harness — set it for your own observability tooling if needed",
+  "default_user": {
+    "id": "",
+    "email": "user@company.com",
+    "name": "Test User"
+  }
+}

@@ -1,0 +1,31 @@
+# Real credentials — never commit
+config.json
+
+# Virtual environment
+.venv/
+
+# Session exports — working files only
+sessions/*.json
+
+# Eval result dumps — scratch output, not ground truth
+eval_results*.txt
+
+# macOS metadata
+.DS_Store
+
+# Claude Code local state
+.claude/
+
+# Superpowers plugin artifacts
+docs/superpowers/
+*.tasks.json
+
+
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/

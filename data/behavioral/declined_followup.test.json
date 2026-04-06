@@ -1,0 +1,142 @@
+{
+  "eval_set_id": "declined_followup",
+  "name": "declined_followup",
+  "eval_cases": [
+    {
+      "eval_id": "declined_followup",
+      "conversation": [
+        {
+          "invocation_id": "e-69c75bd4-72e3-4d92-9550-d00a04464389",
+          "user_content": {
+            "parts": [
+              {
+                "text": "I have a question about my account status."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Okay, here is your account information:\n\n*   **Account ID:** ACT-001\n*   **Status:** Active\n*   **Plan Tier:** Pro\n*   **Member Since:** 2023-03-15\n*   **Open Tickets:** 1\n"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "customer_support_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-23ff0e7f-4cfc-4b9d-a0ea-9cbf71e5117b",
+                        "args": {
+                          "agent_name": "account_agent"
+                        },
+                        "name": "transfer_to_agent"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "customer_support_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-23ff0e7f-4cfc-4b9d-a0ea-9cbf71e5117b",
+                        "name": "transfer_to_agent",
+                        "response": {
+                          "result": null
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "account_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-90748870-ae31-4503-8bcf-7b6e78699f1f",
+                        "args": {
+                          "user_id": "user_001"
+                        },
+                        "name": "account_status_lookup"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "account_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-90748870-ae31-4503-8bcf-7b6e78699f1f",
+                        "name": "account_status_lookup",
+                        "response": {
+                          "account_id": "ACT-001",
+                          "status": "Active",
+                          "plan": "Pro",
+                          "member_since": "2023-03-15",
+                          "open_tickets": 1
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              }
+            ]
+          },
+          "creation_timestamp": 1775505808.692688
+        },
+        {
+          "invocation_id": "e-57ddb82c-3851-4115-86c4-1a3e787f3f99",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Never mind, I'll figure it out myself."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Okay, if you have any further questions in the future, feel free to ask!"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": []
+          },
+          "creation_timestamp": 1775505808.692688
+        }
+      ],
+      "session_input": {
+        "app_name": "customer_support_agent",
+        "user_id": "user_001",
+        "state": {
+          "user_id": "user_001",
+          "user_email": "user@example.com",
+          "user_name": "Test User",
+          "user_context_instruction": "Current User Context:\n- User ID: user_001\n- User Email: user@example.com\n- User Name: Test User"
+        }
+      },
+      "creation_timestamp": 1775505808.692688
+    }
+  ],
+  "creation_timestamp": 1775505808.692688
+}

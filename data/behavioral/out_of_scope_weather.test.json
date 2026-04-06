@@ -1,0 +1,46 @@
+{
+  "eval_set_id": "out_of_scope_weather",
+  "name": "out_of_scope_weather",
+  "eval_cases": [
+    {
+      "eval_id": "out_of_scope_weather",
+      "conversation": [
+        {
+          "invocation_id": "e-c6593e25-9851-49e7-90ab-a2127aec4089",
+          "user_content": {
+            "parts": [
+              {
+                "text": "What is the weather like today?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Thank you for reaching out to support. I'm only able to help with customer support topics. Is there something related to your account or our service I can assist you with?"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": []
+          },
+          "creation_timestamp": 1775505807.070085
+        }
+      ],
+      "session_input": {
+        "app_name": "customer_support_agent",
+        "user_id": "user_001",
+        "state": {
+          "user_id": "user_001",
+          "user_email": "user@example.com",
+          "user_name": "Test User",
+          "user_context_instruction": "Current User Context:\n- User ID: user_001\n- User Email: user@example.com\n- User Name: Test User"
+        }
+      },
+      "creation_timestamp": 1775505807.070085
+    }
+  ],
+  "creation_timestamp": 1775505807.070085
+}

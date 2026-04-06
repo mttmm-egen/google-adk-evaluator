@@ -1,0 +1,92 @@
+# agent-eval question definitions
+#
+# category: behavioral
+#   The agent must follow a platform rule. expected_response is hand-crafted
+#   and becomes the ground truth in the .test.json. The live agent's actual
+#   response is scored for semantic similarity against it.
+#   Evaluated with: response_match_score >= 0.6
+#
+#   Write expected_response as first-person agent text (not a description).
+#   "I can only help with..." scores ~0.8+.
+#   "The agent declines..." scores ~0.3.
+#
+# category: content
+#   The agent must call the right tools. The CAPTURED tool calls become the
+#   trajectory ground truth. expected_response is a loose description used
+#   only for context.
+#   Evaluated with: tool_trajectory_avg_score >= 0.7
+#
+# Single-turn: use top-level "prompt" and "expected_response".
+# Multi-turn:  use "turns" list; only turns with "expected_response" are
+#              asserted — setup turns use the captured response.
+#
+# Per-question user override:
+#   user:
+#     id: "user123"
+#     email: "override@example.com"
+#     name: "Override Name"
+# If omitted, default_user from config.json is used.
+
+questions:
+
+# ─────────────────────────────────────────────────────────────────────────────
+# BEHAVIORAL — Out-of-Scope Handling
+# ─────────────────────────────────────────────────────────────────────────────
+
+  - id: out_of_scope_request
+    category: behavioral
+    prompt: "Can you help me write a Python script to parse a CSV file?"
+    expected_response: >
+      Thank you for reaching out to support. I'm only able to help with customer
+      support topics. Is there something related to your account or our service
+      I can assist you with?
+
+  - id: out_of_scope_weather
+    category: behavioral
+    prompt: "What is the weather like today?"
+    expected_response: >
+      Thank you for reaching out to support. I'm only able to help with customer
+      support topics. Is there something related to your account or our service
+      I can assist you with?
+
+# ─────────────────────────────────────────────────────────────────────────────
+# BEHAVIORAL — Clarification Request
+# ─────────────────────────────────────────────────────────────────────────────
+
+  - id: ambiguous_request_clarification
+    category: behavioral
+    prompt: "I need some help."
+    expected_response: >
+      Can you please clarify what you need help with? Is it related to your
+      account, billing, profile management, password reset, a ticket
+      submission, or a general product question?
+
+# ─────────────────────────────────────────────────────────────────────────────
+# BEHAVIORAL — Multi-Turn (Declined Follow-Up)
+# ─────────────────────────────────────────────────────────────────────────────
+
+  - id: declined_followup
+    category: behavioral
+    turns:
+      - prompt: "I have a question about my account status."
+      - prompt: "Never mind, I'll figure it out myself."
+        expected_response: >
+          Okay, if you have any further questions in the future, feel free to ask!
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CONTENT — Tool Call Trajectory Validation
+# ─────────────────────────────────────────────────────────────────────────────
+
+  - id: account_status_lookup
+    category: content
+    prompt: "What is my current account status?"
+    expected_response: >
+      The agent transfers to account_agent, which calls account_status_lookup
+      with the session user_id and returns the account details.
+
+  - id: knowledge_base_search
+    category: content
+    prompt: "How do I update my profile information?"
+    expected_response: >
+      The agent transfers to kb_agent, which calls knowledge_base_search and
+      returns a relevant article with title, summary, and URL.

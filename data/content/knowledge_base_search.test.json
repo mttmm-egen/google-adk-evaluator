@@ -1,0 +1,46 @@
+{
+  "eval_set_id": "knowledge_base_search",
+  "name": "knowledge_base_search",
+  "eval_cases": [
+    {
+      "eval_id": "knowledge_base_search",
+      "conversation": [
+        {
+          "invocation_id": "e-af697d32-14dc-4cb6-8c7f-6f9b7093d53d",
+          "user_content": {
+            "parts": [
+              {
+                "text": "How do I update my profile information?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "transfer_to_agent(agent_name='kb_agent')\n"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": []
+          },
+          "creation_timestamp": 1775505815.889623
+        }
+      ],
+      "session_input": {
+        "app_name": "customer_support_agent",
+        "user_id": "user_001",
+        "state": {
+          "user_id": "user_001",
+          "user_email": "user@example.com",
+          "user_name": "Test User",
+          "user_context_instruction": "Current User Context:\n- User ID: user_001\n- User Email: user@example.com\n- User Name: Test User"
+        }
+      },
+      "creation_timestamp": 1775505815.889623
+    }
+  ],
+  "creation_timestamp": 1775505815.889623
+}

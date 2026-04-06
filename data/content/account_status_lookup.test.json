@@ -1,0 +1,119 @@
+{
+  "eval_set_id": "account_status_lookup",
+  "name": "account_status_lookup",
+  "eval_cases": [
+    {
+      "eval_id": "account_status_lookup",
+      "conversation": [
+        {
+          "invocation_id": "e-33967ae6-65e0-4a7d-86f4-18060800dfe4",
+          "user_content": {
+            "parts": [
+              {
+                "text": "What is my current account status?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "OK. Here is your account information:\n\n*   **Account ID:** ACT-001\n*   **Status:** Active\n*   **Plan Tier:** Pro\n*   **Member Since:** 2023-03-15\n*   **Open Tickets:** 1"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "customer_support_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-9d413567-7bc9-466e-adba-7640f6a55697",
+                        "args": {
+                          "agent_name": "account_agent"
+                        },
+                        "name": "transfer_to_agent"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "customer_support_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-9d413567-7bc9-466e-adba-7640f6a55697",
+                        "name": "transfer_to_agent",
+                        "response": {
+                          "result": null
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "account_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-aa16d77a-a3e0-46d6-a3ef-ff9983c019d6",
+                        "args": {
+                          "user_id": "user_001"
+                        },
+                        "name": "account_status_lookup"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "account_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-aa16d77a-a3e0-46d6-a3ef-ff9983c019d6",
+                        "name": "account_status_lookup",
+                        "response": {
+                          "account_id": "ACT-001",
+                          "status": "Active",
+                          "plan": "Pro",
+                          "member_since": "2023-03-15",
+                          "open_tickets": 1
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              }
+            ]
+          },
+          "creation_timestamp": 1775505813.039535
+        }
+      ],
+      "session_input": {
+        "app_name": "customer_support_agent",
+        "user_id": "user_001",
+        "state": {
+          "user_id": "user_001",
+          "user_email": "user@example.com",
+          "user_name": "Test User",
+          "user_context_instruction": "Current User Context:\n- User ID: user_001\n- User Email: user@example.com\n- User Name: Test User"
+        }
+      },
+      "creation_timestamp": 1775505813.039535
+    }
+  ],
+  "creation_timestamp": 1775505813.039535
+}
